@@ -1,0 +1,26 @@
+name: Stage 2 Trend Screener
+
+on:
+  schedule:
+    # 平日（月〜金）の日本時間 16:42（UTC 7:42）に自動実行
+    - cron: '42 7 * * 1-5'
+  # 手動で今すぐテスト実行できるようにする設定
+  workflow_dispatch:
+
+jobs:
+  run-screener:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリのコードをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python環境のセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Stage2スクリーナー実行 & Discord通知
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python main.py
